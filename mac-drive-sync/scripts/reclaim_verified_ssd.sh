@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Safe, dry-run-by-default SSD space-reclaim helper for Drive-verified files.
-# Wraps /Users/taylor/projects/mac-drive-sync/syncctl trash-preview / trash-apply.
+# Wraps $HOME/projects/mac-drive-sync/syncctl trash-preview / trash-apply.
 #
 # Default behavior: DRY-RUN ONLY (never moves or deletes any file).
 # Apply behavior:   Requires ALL of --apply --confirm --tier <tier1|tier2|all>.
@@ -10,7 +10,7 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_DIR="$(cd "${SCRIPT_DIR}/.." && pwd)"
 SYNCCTL="${REPO_DIR}/syncctl"
-HOME_MOUNT="/Users/taylor"
+HOME_MOUNT="$HOME"
 
 APPLY=0
 CONFIRM=0

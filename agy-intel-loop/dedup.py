@@ -2,9 +2,9 @@
 """Cross-Workstream Deduplication Engine for AGY Dual-Tier Intel Loop.
 
 Loads ALL THREE local submission logs so Cycle 1+ never resubmits a duplicate URL or claim:
-  1. /Users/taylor/projects/teleion-research/Published.csv (124 rows, UTF-8 BOM aware)
-  2. /Users/taylor/projects/teleion-generation/atlas/week/intel/status.json (136 entries)
-  3. /Users/taylor/Grokbot-Recovery-20261226/public/submitted.json (181 entries)
+  1. ~/projects/teleion-research/Published.csv (124 rows, UTF-8 BOM aware)
+  2. ~/projects/teleion-generation/atlas/week/intel/status.json (136 entries)
+  3. ~/Grokbot-Recovery-20261226/public/submitted.json (181 entries)
 """
 
 from __future__ import annotations
@@ -17,10 +17,10 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import parse_qsl, urlencode, urlsplit
 
-DEFAULT_PUBLISHED_CSV = Path("/Users/taylor/projects/teleion-research/Published.csv")
-DEFAULT_TELEION_GEN_STATUS = Path("/Users/taylor/projects/teleion-generation/atlas/week/intel/status.json")
-DEFAULT_GROKBOT_SUBMITTED = Path("/Users/taylor/Grokbot-Recovery-20261226/public/submitted.json")
-DEFAULT_CYCLE01_STAGED = Path("/Users/taylor/projects/agy-intel-loop/staged/cycle01_verified.json")
+DEFAULT_PUBLISHED_CSV = Path.home().joinpath("projects/teleion-research/Published.csv")
+DEFAULT_TELEION_GEN_STATUS = Path.home().joinpath("projects/teleion-generation/atlas/week/intel/status.json")
+DEFAULT_GROKBOT_SUBMITTED = Path.home().joinpath("Grokbot-Recovery-20261226/public/submitted.json")
+DEFAULT_CYCLE01_STAGED = Path.home().joinpath("projects/agy-intel-loop/staged/cycle01_verified.json")
 
 
 def canonical_url(url: str) -> str:

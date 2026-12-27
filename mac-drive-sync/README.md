@@ -16,7 +16,7 @@ Continuous, non-destructive local file inventory, cross-Drive MD5 deduplication,
    - **Medallion Bronze Partition:** `gdrive:Teleion Labs/Data Architecture (Medallion)/01 Bronze - Landing Zones (per account)/macbook-air-sync/<YYYY-MM-DD>/`
 
 ## Everyday Commands
-Run from `/Users/taylor/projects/mac-drive-sync`:
+Run from `$HOME/projects/mac-drive-sync`:
 
 ```bash
 # View SSD headroom, verified coverage, cross-Drive dedup savings, and recent runs

@@ -1,7 +1,7 @@
 # Live `intel.teleionlabs.com` Gap & Delta Audit (Dec 25 → Dec 27, 2026)
 
 **Audit Timestamp:** 2026-12-27 17:03 UTC (12:03 EST)  
-**Snapshots Saved:** [wanted.json](file:///Users/taylor/projects/teleion-intel-loop/snapshots/wanted.json), [todo.json](file:///Users/taylor/projects/teleion-intel-loop/snapshots/todo.json), [schema.json](file:///Users/taylor/projects/teleion-intel-loop/snapshots/schema.json), [blind_spot_probes_20261227.json](file:///Users/taylor/projects/teleion-intel-loop/snapshots/blind_spot_probes_20261227.json)  
+**Snapshots Saved:** [wanted.json](file://$HOME/projects/teleion-intel-loop/snapshots/wanted.json), [todo.json](file://$HOME/projects/teleion-intel-loop/snapshots/todo.json), [schema.json](file://$HOME/projects/teleion-intel-loop/snapshots/schema.json), [blind_spot_probes_20261227.json](file://$HOME/projects/teleion-intel-loop/snapshots/blind_spot_probes_20261227.json)  
 **Active Sender Key Audited:** `terrain-atlas-lab` (`~/.config/teleion-intel/world-atlas.json`) — `queue_room: 2000`, `continuous: true`, `used_today: 232`, `shown: 103`, `refused: 66` (no new sender key needed).
 
 ---

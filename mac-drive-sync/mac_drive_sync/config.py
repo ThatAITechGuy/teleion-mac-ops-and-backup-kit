@@ -239,7 +239,7 @@ def load_config(config_path: str | Path) -> AppConfig:
     )
 
 
-def get_disk_status(path: str | Path = "/Users/taylor") -> dict[str, Any]:
+def get_disk_status(path: str | Path = "~") -> dict[str, Any]:
     target = Path(path)
     if not target.exists():
         target = Path("/")

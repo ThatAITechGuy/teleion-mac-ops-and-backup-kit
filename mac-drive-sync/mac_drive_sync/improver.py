@@ -1262,7 +1262,7 @@ def generate_folder_guides(
                 "## Safe Restoration Command",
                 "Restore to a staging directory first and inspect before replacing active work:",
                 "```bash",
-                f'rclone copy "{remote_dir}" "/Users/taylor/Restored/{src_cfg.drive_subdir}" --ca-cert "{config.rclone.ca_cert}" --progress',
+                f'rclone copy "{remote_dir}" "~/Restored/{src_cfg.drive_subdir}" --ca-cert "{config.rclone.ca_cert}" --progress',
                 "```",
                 "",
                 "> Generated automatically by `mac-drive-sync`. Does not overwrite user-authored READMEs.",
@@ -1376,7 +1376,7 @@ def generate_loose_file_organization_blueprint(
         f"- **Generated (UTC):** `{utc_now_iso()}`",
         f"- **Desktop Files Mapped:** `{plan['counts']['desktop_total']}` (`{plan['counts']['desktop_verified']}` verified on Drive)",
         f"- **Downloads Files Mapped:** `{plan['counts']['downloads_total']}` (`{plan['counts']['downloads_verified']}` verified on Drive)",
-        "- **December Screenshot Inventory Located:** `/Users/taylor/Organized/Desktop screenshot inventory` (1.8 KiB RTF)",
+        "- **December Screenshot Inventory Located:** `~/Organized/Desktop screenshot inventory` (1.8 KiB RTF)",
         "- **Safety Rule:** Originals remain untouched until you explicitly approve reorganization after verification.",
         "",
         "## Desktop Classification",
@@ -1446,7 +1446,7 @@ def generate_knowledge_intake_catalog(
         "",
         f"- **Generated (UTC):** `{utc_now_iso()}`",
         f"- **Cataloged Reusable Items:** `{len(rows)}` (strictly secret-scanned & PII-firewalled)",
-        "- **Schema Alignment:** Mirrors `/Users/taylor/Documents/Skydive/Knowledge Intake/Knowledge Intake Staging.txt`",
+        "- **Schema Alignment:** Mirrors `~/Documents/Skydive/Knowledge Intake/Knowledge Intake Staging.txt`",
         "",
         "| Bucket | Relative Path | Type | Size | Status | Tags | Summary |",
         "| --- | --- | --- | ---: | --- | --- | --- |",
@@ -1497,8 +1497,8 @@ def generate_duplicates_and_reclaim_reports(
         "| ---: | ---: | ---: | ---: | --- | --- | --- |",
     ]
     for cl in clusters[:100]:
-        canon = cl["canonical"]["local_path"].replace("/Users/taylor/", "~/").replace("|", "\\|")
-        sample_dup = cl["duplicates"][0]["local_path"].replace("/Users/taylor/", "~/").replace("|", "\\|")
+        canon = cl["canonical"]["local_path"].replace("~/", "~/").replace("|", "\\|")
+        sample_dup = cl["duplicates"][0]["local_path"].replace("~/", "~/").replace("|", "\\|")
         dup_lines.append(
             f"| {format_bytes(cl['reclaimable_bytes'])} | {format_bytes(cl['hardlink_overhead_bytes'])} | "
             f"{format_bytes(cl['size_bytes'])} | {cl['count']} ({cl['distinct_inodes']}) | "
@@ -1531,9 +1531,9 @@ def generate_duplicates_and_reclaim_reports(
         "- Hardlink note: where `nlink > 1`, macOS APFS frees disk blocks only when all hardlinked paths to that inode are moved/removed.",
         "- To preview or safely move verified candidates to `~/.Trash` (with live MD5 re-verification against Google Drive right before moving):",
         "  ```bash",
-        "  /Users/taylor/projects/mac-drive-sync/syncctl trash-preview --tier tier1",
-        "  /Users/taylor/projects/mac-drive-sync/syncctl trash-preview --tier tier2",
-        "  /Users/taylor/projects/mac-drive-sync/syncctl trash-apply --tier tier1 --confirm",
+        "  ~/projects/mac-drive-sync/syncctl trash-preview --tier tier1",
+        "  ~/projects/mac-drive-sync/syncctl trash-preview --tier tier2",
+        "  ~/projects/mac-drive-sync/syncctl trash-apply --tier tier1 --confirm",
         "  ```",
         "",
         "## Tier 1 - Verified Distinct-Inode Duplicates (Safest Instant Space Wins)",
@@ -1541,8 +1541,8 @@ def generate_duplicates_and_reclaim_reports(
         "| ---: | --- | --- | --- | --- | --- |",
     ]
     for item in reclaim["tier1_duplicates"][:100]:
-        lp = item["local_path"].replace("/Users/taylor/", "~/").replace("|", "\\|")
-        cp = item["canonical_local_copy"].replace("/Users/taylor/", "~/").replace("|", "\\|")
+        lp = item["local_path"].replace("~/", "~/").replace("|", "\\|")
+        cp = item["canonical_local_copy"].replace("~/", "~/").replace("|", "\\|")
         dp = item["verified_drive_path"].replace("|", "\\|")
         rec_lines.append(
             f"| {format_bytes(item['size_bytes'])} | `{lp}` | `{cp}` | `{dp}` | `{item['drive_file_id']}` | `{item['local_md5'][:12]}` |"
@@ -1559,7 +1559,7 @@ def generate_duplicates_and_reclaim_reports(
         ]
     )
     for item in reclaim["tier2_cold"][:150]:
-        lp = item["local_path"].replace("/Users/taylor/", "~/").replace("|", "\\|")
+        lp = item["local_path"].replace("~/", "~/").replace("|", "\\|")
         dp = item["verified_drive_path"].replace("|", "\\|")
         rec_lines.append(
             f"| {format_bytes(item['size_bytes'])} | {item['nlink']} | `{lp}` | `{dp}` | `{item['drive_file_id']}` | `{item['local_md5'][:12]}` |"

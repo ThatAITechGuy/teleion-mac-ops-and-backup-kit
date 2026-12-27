@@ -12,14 +12,14 @@ Architecture:
         1. Zero-PII & private-boundary firewall (`pii_firewall.py`)
         2. 3-source cross-workstream deduplication (`dedup.py`: Published.csv +
            teleion-generation/status.json + Grokbot/submitted.json)
-        3. Offline advisory check (`/Users/taylor/projects/teleion-research/tools/
+        3. Offline advisory check (`~/projects/teleion-research/tools/
            contributor_review/review_draft.py`)
         4. Live non-saving `POST https://intel.teleionlabs.com/bits/check` dry-run
       Saves the fully verified bundle to `staged/cycle01_verified.json`.
 
 SAFETY GUARDRAIL:
   - Default mode is `--dry-run` (never submits live bits or additions!).
-  - NEVER writes into `/Users/taylor/projects/teleion-research/state/`.
+  - NEVER writes into `~/projects/teleion-research/state/`.
   - Passing `--live` requires an explicit `--sender-key-file` and posts in polite bounded batches.
 """
 
@@ -44,7 +44,7 @@ from dedup import DEFAULT_CYCLE01_STAGED, DedupIndex
 from graph_weaver import build_cycle01_additions, build_cycle02_additions, validate_addition
 from pii_firewall import assert_public_safe, inspect_payload, is_restricted_path
 
-REVIEW_DRAFT_DIR = Path("/Users/taylor/projects/teleion-research/tools/contributor_review")
+REVIEW_DRAFT_DIR = Path.home().joinpath("projects/teleion-research/tools/contributor_review")
 if REVIEW_DRAFT_DIR.is_dir():
     sys.path.insert(0, str(REVIEW_DRAFT_DIR))
 import review_draft  # type: ignore  # noqa: E402
@@ -1114,8 +1114,8 @@ def run_cycle(
     # 1. Tier 1 Private Local Org Brain Indexer (lightweight metadata scan of safe project roots)
     tier1_summary = run_tier1_private_indexer(
         watch_roots=[
-            Path("/Users/taylor/Crash-Session-Recovery-2026-12-27/06_EXECUTION_OUTPUTS"),
-            Path("/Users/taylor/projects/agy-intel-loop"),
+            Path.home().joinpath("Crash-Session-Recovery-2026-12-27/06_EXECUTION_OUTPUTS"),
+            Path.home().joinpath("projects/agy-intel-loop"),
         ],
         shelf_dir=shelf_dir,
         max_files_per_root=100,

@@ -9,7 +9,7 @@
 
 set -euo pipefail
 
-HOME_DIR="/Users/taylor"
+HOME_DIR="$HOME"
 AGENTS_DIR="${HOME_DIR}/Library/LaunchAgents"
 DISABLED_DIR="${HOME_DIR}/Library/LaunchAgents.disabled"
 UID_NUM="$(id -u)"

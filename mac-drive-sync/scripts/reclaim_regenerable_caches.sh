@@ -8,7 +8,7 @@
 
 set -euo pipefail
 
-HOME_DIR="/Users/taylor"
+HOME_DIR="$HOME"
 TRASH_ROOT="${HOME_DIR}/.Trash"
 
 APPLY=0
