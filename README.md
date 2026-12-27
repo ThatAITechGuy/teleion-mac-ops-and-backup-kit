@@ -1,3 +1,11 @@
+<!-- TELEION_CAPSTONE_HERO -->
+![Teleion macOS Ops, Drive/S3 Backup & Local Private MCP Kit](assets/capstone_hero.jpg)
+
+> **Sanitized macOS Disk-Rescue, rclone Offload, Private Local MCP Org Brain & Human-Paced Incremental Backup Suite (`95.7 PASS_ULTRAREAL` capstone visual).**
+
+---
+<!-- /TELEION_CAPSTONE_HERO -->
+
 # Teleion macOS Ops, Drive Offload, Local Org Brain & LaunchAgent Templates
 
 > Curated open-source release by **Teleion Labs** (`ThatAITechGuy/teleion-mac-ops-and-backup-kit`).
